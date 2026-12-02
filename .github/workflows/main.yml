@@ -1,0 +1,19 @@
+name: Sync Fork with Upstream
+on:
+  schedule:
+    - cron: '0 0 * * *' # 每天 UTC 0点 (北京时间8点) 自动运行
+  workflow_dispatch: # 允许你手动在 Actions 页面触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # 关键：必须授予写权限，否则无法推送代码
+    if: github.event.repository.fork == true # 关键：仅在Fork仓库中运行
+    steps:
+      - uses: wei/git-sync@v3
+        with:
+          source_repo: 'https://github.com/OpenListTeam/OpenList-Worker' # 上游仓库
+          source_branch: 'main' # 上游分支
+          destination_branch: 'main' # 你Fork仓库的目标分支
+          github_token: ${{ secrets.GITHUB_TOKEN }} # 使用内置Token
