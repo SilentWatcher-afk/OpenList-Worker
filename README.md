@@ -54,7 +54,9 @@
 
 OpenList 是一个运行于边缘计算平台的多存储聚合文件列表与管理系统，可将分散在不同网盘、对象存储与协议服务中的文件统一到一个界面，进行浏览、预览、下载与管理。
 
-OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTeam/OpenList) 项目的 TypeScript + Serverless 移植版，后端由 Go 重写为运行于 Workers 的 TypeScript 服务，前端保持一致的界面与交互体验。
+OpenList-Worker 是官方 [OpenListTeam/OpenList](https://github.com/OpenListTeam/OpenList) 项目的 TypeScript + Serverless 移植版，后端由 Go 重写为运行于 Workers 的 TypeScript 服务。主界面使用 Windows 11 风格桌面壳；原官方 OpenList 界面保留为「OpenList 管理」应用。
+
+桌面资源管理器和 Inkstone 窗口都可通过当前 OpenList 账号浏览挂载目录、读取 Markdown，并将修改保存回 OpenList；读写仍受 OpenList 现有用户和目录权限控制。Inkstone 窗口还可配置并打开独立部署的完整 Inkstone 实例（需单独部署到 Cloudflare Workers）。
 
 ### 存储聚合
 

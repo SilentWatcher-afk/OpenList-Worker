@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#dce8f6" />
+    <title>OpenList Desktop</title>
+    <link rel="stylesheet" href="/desktop/style.css" />
+    <script type="module" src="/desktop/app.js"></script>
+  </head>
+  <body>
+    <main id="desktop" aria-label="OpenList 桌面">
+      <section class="icons" aria-label="应用">
+        <button class="desktop-icon" data-app="explorer">
+          <span class="icon">📁</span><span>文件资源管理器</span>
+        </button>
+        <button class="desktop-icon" data-app="inkstone">
+          <span class="icon">✒️</span><span>Inkstone</span>
+        </button>
+        <button class="desktop-icon" data-app="openlist">
+          <span class="icon">☁️</span><span>OpenList 管理</span>
+        </button>
+      </section>
+      <section id="windows" aria-live="polite"></section>
+      <nav class="taskbar">
+        <button id="start-button" class="start-button" aria-label="开始菜单">⊞</button>
+        <div id="task-items"></div>
+        <div class="tray"><span>OpenList</span><span id="clock"></span></div>
+      </nav>
+      <section id="start-menu" class="start-menu hidden">
+        <h2>OpenList</h2>
+        <button data-app="explorer">📁　文件资源管理器</button>
+        <button data-app="inkstone">✒️　Inkstone</button>
+        <button data-app="openlist">☁️　OpenList 管理</button>
+        <p>Inkstone 可在设置中连接你的 Inkstone 服务。</p>
+        <button id="configure-inkstone">配置 Inkstone 地址</button>
+      </section>
+    </main>
+  </body>
+</html>

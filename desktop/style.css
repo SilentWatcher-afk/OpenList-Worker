@@ -1,0 +1,164 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #172033;
+  background: #dce8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 360px;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 34%, #f5fbff 0, #cce4f6 38%, transparent 62%),
+    linear-gradient(135deg, #9fc2dc, #dce8f6 55%, #9db8d8);
+}
+
+button, input, textarea { font: inherit; }
+button { color: inherit; cursor: pointer; }
+
+#desktop { min-height: 100vh; padding: 18px 14px 64px; }
+.icons { display: grid; width: 104px; gap: 12px; }
+.desktop-icon {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 5px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #132038;
+  background: transparent;
+  text-shadow: 0 1px 2px #fff;
+}
+.desktop-icon:hover, .desktop-icon:focus-visible { background: #ffffff70; border-color: #ffffff9e; }
+.desktop-icon .icon { font-size: 30px; filter: drop-shadow(0 2px 2px #52657955); }
+
+.taskbar {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 7px 12px;
+  background: #f5f8fbd9;
+  border-top: 1px solid #fff9;
+  box-shadow: 0 -4px 20px #33465b20;
+  backdrop-filter: blur(24px);
+}
+.start-button, #task-items button {
+  min-width: 42px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.start-button { color: #1672c4; font-size: 27px; font-weight: 700; }
+.start-button:hover, #task-items button:hover { background: #dce7f1; }
+#task-items { display: flex; gap: 4px; }
+.tray { position: absolute; right: 18px; display: flex; gap: 14px; align-items: center; font-size: 12px; }
+
+.start-menu {
+  position: fixed;
+  z-index: 30;
+  bottom: 64px;
+  left: 50%;
+  width: min(390px, calc(100vw - 24px));
+  padding: 22px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: #f4f7fbeF;
+  box-shadow: 0 16px 48px #273c5360;
+  backdrop-filter: blur(26px);
+  transform: translateX(-50%);
+}
+.start-menu h2 { margin: 0 0 14px; font-size: 17px; }
+.start-menu button { display: block; width: 100%; padding: 11px; text-align: left; border: 0; border-radius: 7px; background: transparent; }
+.start-menu button:hover { background: #e0e9f2; }
+.start-menu p { margin: 12px 4px 5px; color: #64748b; font-size: 12px; }
+.hidden { display: none !important; }
+
+.window {
+  position: absolute;
+  z-index: 5;
+  top: 8vh;
+  left: 16vw;
+  display: flex;
+  flex-direction: column;
+  width: min(900px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 100px));
+  min-width: 320px;
+  min-height: 260px;
+  overflow: hidden;
+  resize: both;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  background: #f8fafc;
+  box-shadow: 0 16px 52px #20354d55;
+}
+.window.active { z-index: 10; }
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 11px 0 15px;
+  background: #f8fafcee;
+  user-select: none;
+  cursor: grab;
+}
+.titlebar strong { font-size: 13px; font-weight: 600; }
+.window-controls { display: flex; gap: 5px; }
+.window-controls button { width: 32px; height: 27px; border: 0; border-radius: 5px; background: transparent; }
+.window-controls button:hover { background: #e5eaf0; }
+.window-controls .close:hover { color: #fff; background: #d74747; }
+.window-content { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+.toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.toolbar button, .primary {
+  padding: 8px 11px;
+  border: 1px solid #d5dee8;
+  border-radius: 6px;
+  background: #fff;
+}
+.toolbar button:hover, .primary:hover { background: #eef4fa; }
+.pathbar { flex: 1; min-width: 60px; padding: 8px 10px; border: 1px solid #d5dee8; border-radius: 6px; background: #fff; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 7px; }
+.item {
+  min-height: 70px;
+  padding: 12px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  background: transparent;
+  text-align: left;
+}
+.item:hover { border-color: #d6e0ea; background: #edf4fa; }
+.item span { display: block; margin-bottom: 7px; font-size: 22px; }
+.muted { color: #64748b; font-size: 13px; }
+.login { display: grid; gap: 10px; width: min(360px, 100%); margin: 10vh auto; }
+.login input, .editor, .inkstone-url { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
+.editor { height: 100%; min-height: 260px; resize: none; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; line-height: 1.55; }
+.editor-wrap { display: flex; flex-direction: column; height: 100%; gap: 10px; }
+.error { color: #b42318; white-space: pre-wrap; }
+.save-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.primary { color: #fff; border-color: #176bc0; background: #176bc0; }
+.primary:hover { background: #0e5ca9; }
+.status { min-height: 20px; color: #526174; font-size: 12px; }
+.inkstone-card { max-width: 620px; margin: 10vh auto; }
+.inkstone-card h2 { margin-bottom: 6px; }
+.inkstone-card .toolbar { margin-top: 16px; }
+
+@media (max-width: 600px) {
+  #desktop { padding: 8px 5px 64px; }
+  .icons { grid-template-columns: repeat(3, 92px); width: auto; }
+  .window { top: 4px; left: 4px; width: calc(100vw - 8px); height: calc(100vh - 64px); resize: none; }
+  .tray span:first-child { display: none; }
+}

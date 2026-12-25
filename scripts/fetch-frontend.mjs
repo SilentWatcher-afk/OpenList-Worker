@@ -133,7 +133,31 @@ function replaceDist(src) {
   copyManifestToRoot()
   stampFrontendVersion(src)
   patchManifestCredentials()
+  installDesktopShell()
   console.log(`✓ Frontend dist ready (${DEST})`)
+}
+
+/**
+ * Keep the upstream OpenList UI available for administration while using the
+ * maintained local desktop shell as the primary entry point.
+ */
+function installDesktopShell() {
+  const shellDir = path.join(ROOT, "desktop")
+  const shellIndex = path.join(shellDir, "index.html")
+  if (!fs.existsSync(shellIndex)) {
+    throw new Error(`Desktop shell missing: ${shellIndex}`)
+  }
+
+  const legacyDir = path.join(DEST, "openlist")
+  fs.mkdirSync(legacyDir, { recursive: true })
+  fs.copyFileSync(path.join(DEST, "index.html"), path.join(legacyDir, "index.html"))
+  const desktopDest = path.join(DEST, "desktop")
+  fs.mkdirSync(desktopDest, { recursive: true })
+  for (const file of ["index.html", "style.css", "app.js", "openlist-bridge.js"]) {
+    fs.copyFileSync(path.join(shellDir, file), path.join(desktopDest, file))
+  }
+  fs.copyFileSync(shellIndex, path.join(DEST, "index.html"))
+  console.log("  Installed Windows-style desktop shell and preserved OpenList UI")
 }
 
 /**

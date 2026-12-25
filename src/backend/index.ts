@@ -177,6 +177,29 @@ app.route("/p", rawRouter)
 app.route("/@emby", embyRouter)
 app.route("/@rest", subsonicRouter)
 
+// Desktop mode keeps the upstream OpenList UI available in a separate window.
+// Its assets stay at the original root paths; only the HTML entry is relocated.
+app.get("/", async (c, next) => {
+  if (c.req.query("legacy") !== "1") return next()
+  const env = c.env as any
+  if (!env?.ASSETS || typeof env.ASSETS.fetch !== "function") {
+    return c.text("The legacy OpenList UI requires a static asset binding.", 503)
+  }
+  const url = new URL(c.req.url)
+  url.pathname = "/openlist/index.html"
+  url.search = ""
+  const response = await env.ASSETS.fetch(new Request(url, c.req.raw))
+  if (!response.ok) return response
+  const headers = new Headers(response.headers)
+  headers.set("Cache-Control", "no-cache, must-revalidate")
+  headers.set("Content-Type", "text/html; charset=utf-8")
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  })
+})
+
 // 内嵌品牌资源（logo/favicon），必须在 SPA 兜底 app.all("*") 之前挂载
 app.route("/", assetsRouter)
 
@@ -218,6 +241,9 @@ app.all("*", async (c) => {
         headers.delete("content-encoding")
         headers.delete("content-length")
         let html = await res.text()
+        if (html.includes("/desktop/app.js")) {
+          return new Response(html, { status: res.status, headers })
+        }
         try {
           html = await getIndexHtmlWithCdn(env, html)
         } catch {
